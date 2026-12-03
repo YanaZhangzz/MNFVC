@@ -29,10 +29,10 @@ gamma = function(Y,X,Tpoints,W,esti_coef,t_est){
   for (m in 1:num.points){
     T_diff = Tpoints - t_est[m]
     h = rule.thumb(T_diff[1,])/3
-    Ker_mat = gaussian.kernel(T_diff, h)
+    Ker_mat = epanechnikov.kernel(T_diff, h)
     
     T_diff.hat = rbind(T_diff,T_diff)
-    Ker_mat.hat = gaussian.kernel(T_diff.hat, h)
+    Ker_mat.hat = epanechnikov.kernel(T_diff.hat, h)
     
     ns = rowSums(!is.na(Tpoints))
     ns.hat = rowSums(!is.na(rbind(Tpoints,Tpoints)))
@@ -122,10 +122,10 @@ lk = function(K,Y,X,Tpoints,W,esti_coef,t,ecov11,ecov22){
     
     T_diff = Tpoints - t[m]
     h = rule.thumb(T_diff[1,])/3
-    Ker_mat = gaussian.kernel(T_diff, h)
+    Ker_mat = epanechnikov.kernel(T_diff, h)
     
     T_diff.hat = rbind(T_diff,T_diff)
-    Ker_mat.hat = gaussian.kernel(T_diff.hat, h)
+    Ker_mat.hat = epanechnikov.kernel(T_diff.hat, h)
     
     ns = rowSums(!is.na(Tpoints))
     ns.hat = rowSums(!is.na(rbind(Tpoints,Tpoints)))
@@ -322,11 +322,11 @@ est_cov_NFVC <- function(est_coef, timeline,Y, X, Tpoints, W)
     for(t in 1:num){
       T_diff = Tpoints - timeline[s]
       h = rule.thumb(T_diff[1,])/3
-      Ker_mat_s = gaussian.kernel(T_diff, h)
+      Ker_mat_s = epanechnikov.kernel(T_diff, h)
       Y_s = rowSums(Y*Ker_mat_s, na.rm = T)
       T_diff = Tpoints - timeline[t]
       h = rule.thumb(T_diff[1,])/3
-      Ker_mat_t = gaussian.kernel(T_diff, h)
+      Ker_mat_t = epanechnikov.kernel(T_diff, h)
       Y_t = rowSums(Y*Ker_mat_t, na.rm = T)
       Y2_st = rowSums(Y^2*Ker_mat_s*Ker_mat_t, na.rm = T)
       Vst.n = Y_s%*%t(Y_t) - diag(Y2_st)
@@ -356,7 +356,7 @@ gamma_NFVC = function(t_est,esti_coef,Y,X,Tpoints,W){
   for (m in 1:num){
     T_diff = Tpoints - t_est[m]
     h = rule.thumb(T_diff[1,])/3
-    Ker_mat = gaussian.kernel(T_diff, h)
+    Ker_mat = epanechnikov.kernel(T_diff, h)
     ns = rowSums(!is.na(Tpoints))
     fs = rowSums(Ker_mat, na.rm = T)/ns
     Y_Ker_mat = Y*Ker_mat/ns/fs
@@ -400,10 +400,10 @@ gammap_NFVC = function(NFVC_ans1,NFVC_ans2,t_est,Y,X,Tpoints,W){
     
     T_diff = Tpoints - t_est[m]#N*numpointsά
     h = rule.thumb(T_diff[1,])/3
-    Ker_mat = gaussian.kernel(T_diff, h)
+    Ker_mat = epanechnikov.kernel(T_diff, h)
     
     T_diff.hat = rbind(T_diff,T_diff)
-    Ker_mat.hat = gaussian.kernel(T_diff.hat, h)
+    Ker_mat.hat = epanechnikov.kernel(T_diff.hat, h)
     
     ns = rowSums(!is.na(Tpoints))
     
@@ -483,7 +483,7 @@ loss_func = function(K,t_est,esti_coef,Y,X,Tpoints,W,ecov11){
     S = diag(n)-kronecker(d11m,W)
     T_diff = Tpoints - t_est[m]
     h = rule.thumb(T_diff[1,])/3
-    Ker_mat = gaussian.kernel(T_diff, h)
+    Ker_mat = epanechnikov.kernel(T_diff, h)
     ns = rowSums(!is.na(Tpoints))
     fs = rowSums(Ker_mat, na.rm = T)/ns
     Y_Ker_mat = Y*Ker_mat/ns/fs
