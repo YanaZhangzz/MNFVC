@@ -1,7 +1,6 @@
 
 ####three network structure
 
-
 getDyadW<-function(N, N1, delta, normalize = T)                                           
 {
   A = matrix(0, nrow = N, ncol = N)                                                                   
