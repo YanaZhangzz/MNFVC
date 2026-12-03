@@ -1,5 +1,7 @@
 
 ####three network structure
+
+
 getDyadW<-function(N, N1, delta, normalize = T)                                           
 {
   A = matrix(0, nrow = N, ncol = N)                                                                   
@@ -231,10 +233,10 @@ est_d_beta <- function(Y,X,Tpoints,W,D,B,Sige1,num.points)
     t_est = tlsub[ii]
     T_diff = Tpoints - t_est
     h = rule.thumb(T_diff[1,])/3
-    Ker_mat = gaussian.kernel(T_diff, h)
+    Ker_mat = epanechnikov.kernel(T_diff, h)
     
     T_diff.hat = rbind(T_diff,T_diff)
-    Ker_mat.hat = gaussian.kernel(T_diff.hat, h)
+    Ker_mat.hat = epanechnikov.kernel(T_diff.hat, h)
     
     ns = rowSums(!is.na(Tpoints))
     ns.hat = rowSums(!is.na(rbind(Tpoints,Tpoints)))
@@ -290,7 +292,7 @@ obtain.kernel = function(Y, Tpoints, t)
   for (i in 1:n) {
     ti = Tpoints[i,]
     total.points = sum(ti<999)
-    K[i, 1:total.points] = gaussian.kernel.mat(t-ti[1:total.points], h)
+    K[i, 1:total.points] = epanechnikov.kernel.mat(t-ti[1:total.points], h)
     
   }
   list(K = K, h = h)
@@ -333,7 +335,7 @@ est_covariance <- function(est_coef, timeline, Y1 , Y2 , X, Tpoints, W)
       h = rule.thumb(T_diff[1,])/3
       
       
-      Ker_mat_s = gaussian.kernel(T_diff, h)
+      Ker_mat_s = epanechnikov.kernel(T_diff, h)
       Y1_s = rowSums(Y1*Ker_mat_s, na.rm = T)
       Y2_s = rowSums(Y2*Ker_mat_s, na.rm = T)
       
@@ -341,7 +343,7 @@ est_covariance <- function(est_coef, timeline, Y1 , Y2 , X, Tpoints, W)
       T_diff = Tpoints - timeline[t]
       h = rule.thumb(T_diff[1,])/3
       
-      Ker_mat_t = gaussian.kernel(T_diff, h)
+      Ker_mat_t = epanechnikov.kernel(T_diff, h)
       Y1_t = rowSums(Y1*Ker_mat_t, na.rm = T)
       Y2_t = rowSums(Y2*Ker_mat_t, na.rm = T)
       
@@ -464,11 +466,10 @@ getCovCST = function(s)
   return(list(tcov11 = TCST11,tcov22 = TCST22))
 }
 
-gaussian.kernel.mat = function(u, h)
+epanechnikov.kernel.mat = function(u, h)
 {
-  
-  u = u/h
-  return(exp(-0.5*u^2)/sqrt(2*pi))
+  u = u / h
+  return(0.75 * (1 - u^2) * (abs(u) <= 1))
 }
 
 rule.thumb = function(x)
@@ -476,9 +477,8 @@ rule.thumb = function(x)
   1.06*sd(x, na.rm = T)*length(x)^{-1/5}
 }
 
-gaussian.kernel = function(u, h)
+epanechnikov.kernel = function(u, h)
 {
-  
-  u = u/h
-  return(exp(-0.5*u^2)/sqrt(2*pi))
+  u = u / h
+  return(0.75 * (1 - u^2) * (abs(u) <= 1))
 }
